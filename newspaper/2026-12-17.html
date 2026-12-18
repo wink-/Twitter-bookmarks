@@ -1,0 +1,330 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bookmark Ledger — December 17, 2026</title>
+<style>
+  * { box-sizing: border-box; }
+  html { background: #ebe4d5; }
+  body {
+    margin: 0;
+    color: #1b1a17;
+    background: #ebe4d5;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  a { color: #6f1d1b; text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+  a:hover, a:focus { color: #1b1a17; }
+  .paper {
+    max-width: 1080px;
+    margin: 0 auto;
+    padding: 26px 22px 44px;
+    background: #fffdf7;
+    border-left: 1px solid #d4cbb9;
+    border-right: 1px solid #d4cbb9;
+  }
+  .masthead {
+    text-align: center;
+    border-bottom: 3px double #1b1a17;
+    padding: 4px 0 12px;
+  }
+  .masthead .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #1b1a17;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.6rem, 7vw, 5.2rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    font-weight: 900;
+  }
+  .tagline {
+    margin: 8px auto 0;
+    max-width: 760px;
+    font-style: italic;
+    color: #4b463d;
+    font-size: 1.02rem;
+  }
+  .dateline {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px 24px;
+    flex-wrap: wrap;
+    margin: 12px 0 0;
+    padding: 8px 0 0;
+    border-top: 1px solid #c9bfab;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+  }
+  main { padding-top: 22px; }
+  .kicker {
+    margin: 0 0 4px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8b1e1e;
+  }
+  h2 {
+    margin: 0 0 8px;
+    font-size: 1.62rem;
+    line-height: 1.12;
+    letter-spacing: -0.01em;
+  }
+  h3 {
+    margin: 0 0 6px;
+    font-size: 1.3rem;
+    line-height: 1.16;
+  }
+  .lead {
+    border-bottom: 1px solid #1b1a17;
+    padding-bottom: 22px;
+    margin-bottom: 22px;
+  }
+  .lead h2 { font-size: clamp(2rem, 4.6vw, 3.1rem); line-height: 1.02; }
+  .lead .dek {
+    margin: 0 0 12px;
+    font-size: 1.15rem;
+    color: #3d3830;
+    font-style: italic;
+  }
+  .lead .lead-body { column-count: 2; column-gap: 34px; }
+  .lead .lead-body p:first-child { margin-top: 0; }
+  .byline {
+    margin: 0 0 12px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11.5px;
+    letter-spacing: 0.04em;
+    color: #5a5348;
+  }
+  .story { break-inside: avoid; page-break-inside: avoid; }
+  p { margin: 0 0 11px; }
+  .lead p:last-child, .story p:last-child { margin-bottom: 0; }
+  blockquote {
+    margin: 10px 0 12px;
+    padding: 7px 12px;
+    border-left: 3px solid #8b1e1e;
+    background: #f6f0e3;
+    color: #2b2721;
+    font-style: italic;
+  }
+  blockquote p { margin: 0; }
+  .editor-note {
+    margin: 0 0 24px;
+    padding: 16px 20px;
+    border-top: 2px solid #1b1a17;
+    border-bottom: 2px solid #1b1a17;
+    background: #f8f2e6;
+  }
+  .editor-note h2 { font-size: 1.25rem; font-style: italic; font-weight: 700; }
+  .columns {
+    column-count: 2;
+    column-gap: 36px;
+    column-rule: 1px solid #d9d0be;
+  }
+  .columns .story {
+    margin: 0 0 24px;
+    padding-bottom: 18px;
+    border-bottom: 1px dotted #b9ae99;
+  }
+  .columns .story:last-child { border-bottom: 0; }
+  .source-links {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #5a5348;
+    margin-top: 8px;
+  }
+  .source-links a { color: #6f1d1b; }
+  .analysis {
+    margin: 8px 0 0;
+    padding-left: 12px;
+    border-left: 2px solid #c9bfab;
+  }
+  .analysis strong { font-variant: small-caps; letter-spacing: 0.04em; }
+  .notebook {
+    margin-top: 6px;
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    border-top: 3px double #1b1a17;
+    padding-top: 20px;
+  }
+  .notebook section { break-inside: avoid; }
+  .notebook ul { margin: 8px 0 0; padding-left: 20px; }
+  .notebook li { margin-bottom: 9px; }
+  .try-box {
+    background: #1e2a24;
+    color: #f6f1e6;
+    padding: 16px 18px;
+    border: 1px solid #1e2a24;
+  }
+  .try-box h2, .try-box p, .try-box a { color: #f6f1e6; }
+  .try-box a { text-decoration-color: #d7c9aa; }
+  .try-box .kicker { color: #d8b36a; }
+  footer {
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid #1b1a17;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #5a5348;
+  }
+  footer p { margin: 0 0 5px; }
+  @media (max-width: 760px) {
+    body { font-size: 16px; }
+    .paper { padding: 18px 14px 34px; border-left: 0; border-right: 0; }
+    .lead .lead-body { column-count: 1; }
+    .columns { column-count: 1; column-rule: 0; }
+    .notebook { grid-template-columns: 1fr; gap: 20px; }
+    .masthead .topline { justify-content: center; }
+  }
+  @media print {
+    html, body { background: #fff; }
+    .paper { max-width: none; padding: 0; border: 0; background: #fff; }
+    a { color: #000; text-decoration: none; }
+    .columns, .lead .lead-body { column-count: 2; }
+    .story, blockquote, .try-box { break-inside: avoid; page-break-inside: avoid; }
+    .try-box { background: #fff; color: #000; border: 1px solid #000; }
+    .try-box h2, .try-box p, .try-box a { color: #000; }
+    .try-box .kicker { color: #000; }
+  }
+</style>
+</head>
+<body>
+<article class="paper">
+  <header class="masthead">
+    <div class="topline">
+      <span>Vol. I · No. 1</span>
+      <span>The Bookmark Ledger</span>
+      <span>New York</span>
+    </div>
+    <h1>The Bookmark Ledger</h1>
+    <p class="tagline">Nightly intelligence from Rob's X bookmarks — AI agents, developer tooling, markets, hardware, homestead, and the work of building.</p>
+    <div class="dateline">
+      <span>NEW YORK — Thursday, December 17, 2026</span>
+      <span>Source: 2026-12-17 archive · 7 bookmarks</span>
+    </div>
+  </header>
+
+  <main>
+    <article class="lead">
+      <p class="kicker">Lead Story · Agent Orchestration</p>
+      <h2>OpenCode Teaches Subagents to Wait — and to Ignore the Servers</h2>
+      <p class="dek">A behind-a-flag update to OpenCode's subagent behavior lands alongside a sharply cheaper DeepSeek release. Together they frame the day's real question: how reliable and how cheap can multi-agent work become?</p>
+      <p class="byline">From the desk of the night editor · Reading James Long's update</p>
+      <div class="lead-body">
+        <p>James Long (<a href="https://x.com/jlongster/status/2133640717981385197">@jlongster</a>) reports that a change has landed behind a flag in OpenCode for people who use subagents heavily. The improvement is behavioral rather than cosmetic: subagents become smarter about when to report back, wait for background work to finish, and ignore routine noise such as servers that never exit.</p>
+        <blockquote><p>“subagents are smarter about when they report back, and wait for background work to finish. and they are smart about ignoring stuff like servers … overall this should improve how it feels”</p></blockquote>
+        <p>That sounds small until you have watched a subagent declare victory while a build is still running or get stuck narrating a dev server's log output. The practical failure mode for agent fleets is rarely a missing capability; it is premature completion and attention leaked to the wrong process. Fixing the stopping condition is what turns a subagent from a demo into a background worker you can trust.</p>
+        <p>The post includes a short <a href="https://video.twimg.com/amplify_video/2133640092874870784/vid/avc1/1920x1080/xBI5gCfjaxPL1FCh.mp4">demo video</a>. For Rob's OpenCode workflow, the flag is worth testing against a real long-running job before assuming the improvement covers every tool or shell pattern.</p>
+        <p class="analysis"><strong>Why it matters:</strong> OpenCode is Rob's daily driver for agent work. Better subagent patience directly reduces wasted turns, duplicate reports, and false “done” signals across parallel tasks. The day's other agent story — a much cheaper fast model — makes running more of those subagents plausible, provided they do not waste the savings on noise.</p>
+        <p class="source-links">Sources: <a href="https://x.com/jlongster/status/2133640717981385197">James Long on X</a> · <a href="https://video.twimg.com/amplify_video/2133640092874870784/vid/avc1/1920x1080/xBI5gCfjaxPL1FCh.mp4">demo video</a></p>
+      </div>
+    </article>
+
+    <aside class="editor-note">
+      <h2>Editor's note</h2>
+      <p>Seven bookmarks, one center of gravity: the plumbing and unit economics of agents. OpenCode's subagent fix, Fireworks' DeepSeek pricing, and a viral Codex workaround are all attempts to answer the same question — who pays for the tokens, and when does the agent stop? The browser and Tailscale items are quieter but fit the same toolkit: attention management and private access for work spread across machines. No trading, CAD, or homestead cards appeared in this cycle, yet the price-per-token and self-hosted-access threads bear directly on how Rob budgets and runs a local stack. Treat the benchmark figures and the “unlimited” Codex trick as claims to verify, not settled facts.</p>
+    </aside>
+
+    <div class="columns">
+      <article class="story">
+        <p class="kicker">AI Markets · Model Pricing</p>
+        <h3>DeepSeek V4.1 Flash Arrives at a Discount — and a $8/Month Claim</h3>
+        <p>Michael (<a href="https://x.com/mzhuster/status/2133454817960116402">@mzhuster</a>) points to <a href="https://nexus.fireworks.ai">nexus.fireworks.ai</a> with a striking claim: “You can literally get hundreds of millions of Deepseek tokens at 1500 tokens per second for $8/month.”</p>
+        <p>The quoted <a href="https://x.com/fireworksai_hq/status/2132655986691457435">Fireworks AI announcement</a> says DeepSeek V4.1 Flash 1214 is live with “a quarter fewer unresolved tasks on DeepSWE/TerminalBench, on par with GPT 6.2 Sol,” plus parallel tool calling for agents. Fireworks lists pricing 50% lower at “$0.15 in/$0.60 out per 1M tokens,” with Ultra-fast, Flex, US-only, and Standard options. The <a href="https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash-1214">model page</a> has the detail.</p>
+        <blockquote><p>“Better quality: a quarter fewer unresolved tasks on DeepSWE/TerminalBench, on par with GPT 6.2 Sol”</p></blockquote>
+        <p class="analysis"><strong>Implication:</strong> If the price and throughput hold under Rob's workloads, bulk agent loops — log triage, test generation, retrieval-heavy subagents — can move to a cheap fast tier while frontier models handle hard reasoning. The $8/month figure is a promotional claim tied to Nexus; check rate limits, context limits, and benchmark methodology before reworking a budget around it.</p>
+        <p class="source-links">Sources: <a href="https://x.com/mzhuster/status/2133454817960116402">@mzhuster on X</a> · <a href="https://x.com/fireworksai_hq/status/2132655986691457435">Fireworks AI announcement</a> · <a href="https://nexus.fireworks.ai">nexus.fireworks.ai</a> · <a href="https://fireworks.ai/models/deepseek-ai/deepseek-v4p1-flash-1214">model page</a></p>
+      </article>
+
+      <article class="story">
+        <p class="kicker">Developer Tooling · Pricing Arbitrage</p>
+        <h3>A Viral Codex “Phone Call” Trick — Clever, Dubious, Worth Watching</h3>
+        <p>Shownotover (<a href="https://x.com/shownotover/status/2133285545514328505">@shownotover</a>) claims Codex users can get “UNLIMITED GPT 6.3 Astra ULTRA!!!!” on a $20 plan by calling a voice interface instead of typing: call Dot, instruct it to route everything through subagents on Astra 6.3 Ultra, and save that as a rule for six concurrent subagents at zero counted tokens.</p>
+        <blockquote><p>“you can use 6 sub-agents at ONCE!!!!! 0 tokens spent … P.S. DO NOT TYPE!! CALL AND TELL IT!”</p></blockquote>
+        <p class="analysis"><strong>Caution:</strong> This is a metering-end runaround, not a stable architecture. It depends on an unmetered voice surface, six parallel subagents, and unclear enforcement that could change without notice. Do not build recurring work on it. The useful signal is that plan pricing and interface boundaries are now part of agent tooling strategy — and that users will route around perverse token accounting. The post includes an unverified screenshot.</p>
+        <p class="source-links">Source: <a href="https://x.com/shownotover/status/2133285545514328505">@shownotover on X</a></p>
+      </article>
+
+      <article class="story">
+        <p class="kicker">Browser Workspace · Attention</p>
+        <h3>Vertical Tabs Win Over a Skeptic</h3>
+        <p>Dmitry Lyalin (<a href="https://x.com/LyalinDotCom/status/2133403017042931794">@LyalinDotCom</a>) admits defeat after half a day of testing: “God damn it, it took half the day but I have to agree. You can all switch now.” He quotes Chrome's own account (<a href="https://x.com/googlechrome/status/2133263508913652200">@googlechrome</a>): “Not to be dramatic but Vertical Tabs will change your life.”</p>
+        <p class="analysis"><strong>Why it matters:</strong> Agent work multiplies open tabs — dashboards, docs, X threads, local previews, CI logs. Vertical tabs trade horizontal title space for a readable stack of page names, which makes a dozen parallel research threads easier to scan. It is built into Chrome, so there is no extension to audit or maintain; the cost of trying it is a short adjustment period.</p>
+        <p class="source-links">Sources: <a href="https://x.com/LyalinDotCom/status/2133403017042931794">@LyalinDotCom on X</a> · <a href="https://x.com/googlechrome/status/2133263508913652200">@googlechrome on X</a> · <a href="https://twitter.com/googlechrome/status/2133263508913652200">alternate link</a></p>
+      </article>
+
+      <article class="story">
+        <p class="kicker">Building · Autonomous Software Factories</p>
+        <h3>Garry Tan's Neon Endorsement and an AI Studio Factory Link</h3>
+        <p>Garry Tan (<a href="https://x.com/garrytan/status/2133668770443067870">@garrytan</a>) keeps it short: “I love Neon and I am not afraid to shout it!” The post links to a Google AI Studio learn resource whose URL slug is <em>garry-tan-autonomous-software-factory-gemini-4</em>.</p>
+        <p class="analysis"><strong>Why it matters:</strong> The pairing points at a pattern Rob will see more of: managed Postgres as durable state for apps that agents scaffold and iterate on, wired into a Gemini 4-based “software factory” workflow. The archive contains only the link and slogan, not the architecture, so treat the factory details as follow-up reading — and note how database branching could pair with parallel agent branches.</p>
+        <p class="source-links">Sources: <a href="https://x.com/garrytan/status/2133668770443067870">@garrytan on X</a> · <a href="https://aistudio.google.com/social_preview/learn/garry-tan-autonomous-software-factory-gemini-4">AI Studio learn link</a></p>
+      </article>
+
+      <article class="story">
+        <p class="kicker">Remote Access · Tailscale</p>
+        <h3>Rune v1.4 Runs Over Tailscale</h3>
+        <p>Unstable Build (<a href="https://x.com/unstablebuild/status/2132954013465452834">@unstablebuild</a>) announces Rune v1.4: “Now Rune runs over Tailscale. Amongst other things.” The release details are in the <a href="https://rune.build/blog/rune-1-4-release">Rune 1.4 blog post</a>.</p>
+        <p class="analysis"><strong>Why it matters:</strong> Rob's lab already leans on Tailscale to reach machines privately without opening public ports. A tool adopting the tailnet as a first-class transport fits the homestead-and-lab pattern: reach the dev box from a laptop or phone through identity-aware networking. Check the release notes for how authentication, ACLs, and multi-machine discovery are handled before adopting it.</p>
+        <p class="source-links">Sources: <a href="https://x.com/unstablebuild/status/2132954013465452834">@unstablebuild on X</a> · <a href="https://rune.build/blog/rune-1-4-release">Rune 1.4 release notes</a></p>
+      </article>
+
+      <article class="story">
+        <p class="kicker">On the Radar · Unread</p>
+        <h3>MAX Drops a Link-Only X Article</h3>
+        <p>MAX (<a href="https://x.com/maxxmalist/status/2133595464536625556">@maxxmalist</a>) bookmarked an <a href="https://x.com/i/article/2133587394817302528">X article</a> with no accompanying text or quoted excerpt in the archive.</p>
+        <p class="analysis"><strong>Follow-up:</strong> There is not enough in the feed to summarize it responsibly. Open the article when logged in, then decide whether it belongs in a future edition or a project note. Keeping link-only bookmarks visible in the ledger prevents them from silently disappearing into the pile.</p>
+        <p class="source-links">Sources: <a href="https://x.com/maxxmalist/status/2133595464536625556">@maxxmalist on X</a> · <a href="https://x.com/i/article/2133587394817302528">linked X article</a></p>
+      </article>
+    </div>
+
+    <div class="notebook">
+      <section>
+        <p class="kicker">Threads to Watch</p>
+        <h2>What to follow from here</h2>
+        <ul>
+          <li><strong>OpenCode's subagent flag:</strong> Watch whether the patient-subagent behavior becomes the default and whether it handles shell wrappers, daemons, and background processes beyond the demo clip.</li>
+          <li><strong>Cheap-token benchmarks:</strong> DeepSeek V4.1 Flash 1214 versus GPT 6.2 Sol on DeepSWE/TerminalBench is a vendor claim. Independent reruns, context limits, and real latency will decide whether it belongs in the default agent loop.</li>
+          <li><strong>Voice-interface arbitrage:</strong> The “call Dot” Codex trick is likely to attract rate-limit or policy changes. Track whether providers close the gap between voice and typed metering.</li>
+          <li><strong>Tailscale-native tooling:</strong> Rune v1.4 is another sign that private overlay networks are becoming the expected way to reach dev tools. Watch for more releases that assume a tailnet.</li>
+          <li><strong>Agent-ready databases:</strong> Revisit the Garry Tan / Neon / Gemini 4 factory resource for concrete patterns around branching, migrations, and parallel agent work.</li>
+          <li><strong>MAX's X article:</strong> Read it and judge whether its argument connects to the day's orchestration and pricing themes.</li>
+        </ul>
+      </section>
+
+      <section class="try-box">
+        <p class="kicker">One Thing to Try Tomorrow</p>
+        <h2>Test the patient subagent against real background noise</h2>
+        <p>Give an OpenCode subagent one job with two distractions: a long-running task it must wait for, and a local dev server that never exits. Check whether the flagged update waits for the job to finish and ignores the server's output instead of reporting early or narrating logs.</p>
+        <p>Record the transcript in the lab notebook. If the behavior holds, promote that pattern into a recurring check; if it fails, keep the transcript as a regression case before turning the flag on by default.</p>
+        <p><a href="https://x.com/jlongster/status/2133640717981385197">Reference: James Long's OpenCode post</a></p>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <p><strong>The Bookmark Ledger</strong> · Edition of December 17, 2026 · Compiled by Oracle for Rob from the day's X bookmarks.</p>
+    <p>Source archive: <a href="../2026-12-17.html">2026-12-17.html</a> · <a href="index.html">Edition archive</a> · <a href="../index.html">Bookmark index</a></p>
+    <p>Quotes are reproduced as posted on X and linked to their original cards. No scripts, external fonts, tracking, or analytics are included in this page.</p>
+  </footer>
+</article>
+</body>
+</html>

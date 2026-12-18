@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Bookmark Ledger — Archive</title>
+<style>
+  * { box-sizing: border-box; }
+  html { background: #ebe4d5; }
+  body {
+    margin: 0;
+    color: #1b1a17;
+    background: #ebe4d5;
+    font-family: Georgia, "Times New Roman", Times, serif;
+    font-size: 17px;
+    line-height: 1.55;
+  }
+  a { color: #6f1d1b; text-decoration: underline; text-underline-offset: 2px; word-break: break-word; }
+  a:hover, a:focus { color: #1b1a17; }
+  .paper {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 26px 22px 44px;
+    background: #fffdf7;
+    border-left: 1px solid #d4cbb9;
+    border-right: 1px solid #d4cbb9;
+  }
+  .masthead {
+    text-align: center;
+    border-bottom: 3px double #1b1a17;
+    padding: 4px 0 12px;
+  }
+  .masthead .topline {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid #1b1a17;
+    padding-bottom: 5px;
+    margin-bottom: 12px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(2.3rem, 6vw, 4.4rem);
+    line-height: 0.98;
+    letter-spacing: -0.03em;
+    font-weight: 900;
+  }
+  .tagline {
+    margin: 8px auto 0;
+    max-width: 650px;
+    font-style: italic;
+    color: #4b463d;
+  }
+  main { padding-top: 24px; }
+  .kicker {
+    margin: 0 0 6px;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #8b1e1e;
+  }
+  h2 { margin: 0 0 14px; font-size: 1.55rem; }
+  .edition-list { list-style: none; margin: 0; padding: 0; }
+  .edition {
+    padding: 16px 0;
+    border-top: 1px solid #c9bfab;
+  }
+  .edition:first-child { border-top: 2px solid #1b1a17; }
+  .edition-date {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    color: #5a5348;
+    margin: 0 0 4px;
+  }
+  .edition h3 { margin: 0 0 6px; font-size: 1.35rem; line-height: 1.18; }
+  .edition p.dek { margin: 0 0 8px; color: #3d3830; }
+  .source-links {
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11.5px;
+    line-height: 1.45;
+    color: #5a5348;
+  }
+  .source-links a { color: #6f1d1b; }
+  footer {
+    margin-top: 28px;
+    padding-top: 12px;
+    border-top: 1px solid #1b1a17;
+    font-family: "Courier New", Courier, monospace;
+    font-size: 11px;
+    line-height: 1.55;
+    color: #5a5348;
+  }
+  footer p { margin: 0 0 5px; }
+  @media (max-width: 700px) {
+    body { font-size: 16px; }
+    .paper { padding: 18px 14px 34px; border-left: 0; border-right: 0; }
+    .masthead .topline { justify-content: center; }
+  }
+  @media print {
+    html, body { background: #fff; }
+    .paper { max-width: none; padding: 0; border: 0; background: #fff; }
+    a { color: #000; text-decoration: none; }
+  }
+</style>
+</head>
+<body>
+<article class="paper">
+  <header class="masthead">
+    <div class="topline">
+      <span>The Bookmark Ledger</span>
+      <span>Edition Archive</span>
+      <span>New York</span>
+    </div>
+    <h1>The Bookmark Ledger</h1>
+    <p class="tagline">Every nightly edition, newest first — synthesized from Rob's X bookmarks and linked back to the source archive.</p>
+  </header>
+
+  <main>
+    <p class="kicker">Editions</p>
+    <h2>Archive</h2>
+    <ol class="edition-list">
+      <li class="edition">
+        <p class="edition-date">Thursday, December 17, 2026 · Source: 2026-12-17</p>
+        <h3><a href="2026-12-17.html">OpenCode Teaches Subagents to Wait — and to Ignore the Servers</a></h3>
+        <p class="dek">A behind-a-flag OpenCode subagent update, a cheaper DeepSeek tier on Fireworks, a dubious Codex “phone call” trick, and the rest of the day's tooling notes.</p>
+        <p class="source-links">Edition: <a href="2026-12-17.html">newspaper/2026-12-17.html</a> · Source bookmarks: <a href="../2026-12-17.html">2026-12-17.html</a></p>
+      </li>
+    </ol>
+  </main>
+
+  <footer>
+    <p><strong>The Bookmark Ledger</strong> · Compiled by Oracle for Rob from the day's X bookmarks.</p>
+    <p><a href="../index.html">Bookmark feed index</a> · No scripts, external fonts, tracking, or analytics are included in this page.</p>
+  </footer>
+</article>
+</body>
+</html>

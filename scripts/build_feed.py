@@ -2,7 +2,8 @@
 """Build newspaper/feed.xml, the Atom feed of The Bookmark Ledger, from the editions in `newspaper/`.
 
     python3 scripts/build_feed.py            writes newspaper/feed.xml beside the editions
-    python3 scripts/build_feed.py --check    writes nothing; exits 1 when the feed is not what would be written
+    python3 scripts/build_feed.py --check    writes nothing; exits 1 when the feed is not what would be written,
+                                             or when the archive index does not link the feed
 
 An edition is a `newspaper/YYYY-MM-DD.html` file, one for each published night. The repository root
 holds the daily bookmark archives, also named `YYYY-MM-DD.html`; those are not editions and are not
@@ -19,6 +20,11 @@ missing headline falls back to the page's own title, then to the date; a missing
 the lead's first paragraph of prose, then to no summary. A file that is not an edition is left
 alone.
 
+The archive index, `newspaper/index.html`, is what lets a reader find the feed: its head holds
+`<link rel="alternate" type="application/atom+xml" href="feed.xml">`. `--check` verifies that link
+as well as the feed, and says so when it is missing; building only warns, and still writes the feed.
+The index is maintained by hand and by the night editor, and could be written again without it.
+
 This is the Anomaly Ledger's builder, with this paper's places, names and markup. Only the
 standard library is used.
 """
@@ -32,6 +38,7 @@ import sys
 from dataclasses import dataclass
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import urlsplit
 from xml.sax.saxutils import escape
 
 PAPER = "newspaper"  # under the repository root: the editions and, beside them, the feed
@@ -40,6 +47,9 @@ FEED_TITLE = "The Bookmark Ledger"
 FEED_SUBTITLE = "Nightly intelligence from Rob's X bookmarks — AI agents, developer tooling, markets, hardware, homestead, and the work of building."
 AUTHOR = "Oracle Newsroom"
 FEED_FILE = "feed.xml"
+INDEX_FILE = "index.html"  # the archive index; its head carries the link that lets readers find the feed
+LINK_REL = "alternate"
+LINK_TYPE = "application/atom+xml"
 EDITION_NAME = re.compile(r"^(\d{4})-(\d{2})-(\d{2})\.html$")
 # The lead's standfirst: the Bookmark Ledger writes class="dek", the Anomaly Ledger class="deck".
 DEKS = {"dek", "deck", "standfirst"}
@@ -197,6 +207,55 @@ def collect(root: Path) -> tuple[list[Edition], list[str]]:
 
 
 # ----------------------------------------------------------------------------------------------
+# The archive index's link to the feed.
+
+
+class IndexLinks(HTMLParser):
+    """The `link` elements of a page, each as its attributes, names in lower case whatever their order."""
+
+    def __init__(self) -> None:
+        super().__init__(convert_charrefs=True)
+        self.links: list[dict[str, str]] = []
+
+    def handle_starttag(self, tag: str, attrs) -> None:
+        if tag == "link":
+            self.links.append({str(name).lower(): value or "" for name, value in attrs})
+
+
+def links_the_feed(attrs: dict) -> bool:
+    """Whether a `link` element points a reader at this feed: rel "alternate", the Atom type, and an
+    href that is the feed, relative to the index or absolute. The rel and the type are matched without
+    regard to case, as HTML treats them; the href's path keeps its case, as the site does."""
+    if LINK_REL not in attrs.get("rel", "").lower().split():
+        return False
+    if attrs.get("type", "").split(";")[0].strip().lower() != LINK_TYPE:
+        return False
+    href = attrs.get("href", "").strip()
+    if href in (FEED_FILE, f"./{FEED_FILE}"):
+        return True
+    site, link = urlsplit(SITE_URL + FEED_FILE), urlsplit(href)
+    named = bool(link.scheme and link.netloc)
+    return named and link.scheme.lower() == site.scheme and link.netloc.lower() == site.netloc and link.path == site.path
+
+
+def autodiscovery_problem(root: Path) -> str | None:
+    """Why the archive index under `root` does not point a reader at the feed; None when it does."""
+    index = root / INDEX_FILE
+    if not index.is_file():
+        return f"{index} is missing: the archive index carries the link that lets readers find the feed"
+    parser = IndexLinks()
+    try:
+        parser.feed(index.read_text(encoding="utf-8", errors="replace"))
+        parser.close()
+    except Exception:  # a page the parser cannot swallow is a page without a usable link
+        pass
+    if any(links_the_feed(attrs) for attrs in parser.links):
+        return None
+    return (f"{index} does not link the feed: its head needs "
+            f'<link rel="{LINK_REL}" type="{LINK_TYPE}" title="{FEED_TITLE}" href="{FEED_FILE}">')
+
+
+# ----------------------------------------------------------------------------------------------
 # Writing the feed.
 
 
@@ -287,16 +346,25 @@ def main(argv: list[str] | None = None) -> int:
         return 2
     feed = render_feed(editions)
     current = output.read_text(encoding="utf-8") if output.is_file() else None
+    link_problem = autodiscovery_problem(root)
 
     if args.check:
-        if current == feed:
-            print(f"{output}: {describe(editions)}; up to date")
-            return 0
-        state = "missing" if current is None else "out of date"
-        print(f"{output} is {state}; the editions give {describe(editions)}. "
-              f"Run `python3 scripts/{Path(__file__).name}` and commit the result.", file=sys.stderr)
-        return 1
+        problems = []
+        if current != feed:
+            state = "missing" if current is None else "out of date"
+            problems.append(f"{output} is {state}; the editions give {describe(editions)}. "
+                            f"Run `python3 scripts/{Path(__file__).name}` and commit the result.")
+        if link_problem:
+            problems.append(link_problem)
+        if problems:
+            for problem in problems:
+                print(problem, file=sys.stderr)
+            return 1
+        print(f"{output}: {describe(editions)}; up to date, and {root / INDEX_FILE} links the feed")
+        return 0
 
+    if link_problem:
+        print(f"warning: {link_problem}", file=sys.stderr)
     if current == feed:
         print(f"{output}: {describe(editions)}; unchanged")
         return 0
